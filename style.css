@@ -1,0 +1,348 @@
+/* =============================================
+   STYLE.CSS — Quiz App Styles
+   Order: Reset → Body → Card → Screen 1 → Screen 2 → Screen 3 → Buttons
+   ============================================= */
+
+
+/* ── 1. RESET ──────────────────────────────────
+   Browsers add default margin/padding to elements
+   We remove all of it so we start from scratch */
+*, *::before, *::after {
+  box-sizing: border-box; /* padding doesn't add to width — easier sizing */
+  margin: 0;              /* remove default margin from all elements */
+  padding: 0;             /* remove default padding from all elements */
+}
+
+
+/* ── 2. BODY ───────────────────────────────────
+   The full page background and centering */
+body {
+  font-family: 'Segoe UI', sans-serif; /* clean readable font */
+  min-height: 100vh;    /* page is at least full screen tall */
+  display: flex;        /* flexbox to center the card */
+  align-items: center;      /* center vertically */
+  justify-content: center;  /* center horizontally */
+  background: linear-gradient(
+    135deg,       /* diagonal direction */
+    #1a1a2e 0%,   /* dark navy at top-left */
+    #16213e 50%,  /* mid navy */
+    #0f3460 100%  /* deep blue at bottom-right */
+  );
+  padding: 20px; /* so card doesn't touch screen edges on mobile */
+}
+
+
+/* ── 3. MAIN CARD ──────────────────────────────
+   The white-ish glass box that holds all 3 screens */
+.card {
+  background: rgba(255, 255, 255, 0.05); /* very transparent white = glass effect */
+  backdrop-filter: blur(12px);           /* blurs the background behind the card */
+  border: 1px solid rgba(255,255,255,0.12); /* subtle white border */
+  border-radius: 20px;    /* rounded corners */
+  padding: 40px;          /* space inside the card */
+  width: 100%;            /* takes full width available */
+  max-width: 560px;       /* but never wider than 560px */
+  color: #f0f0f0;         /* default text color — near white */
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4); /* shadow to lift card off bg */
+}
+
+
+/* ── 4. SCREEN SWITCHING ───────────────────────
+   This is the MOST IMPORTANT CSS in the app!
+   All screens are hidden by default.
+   Only the one with class "active" is visible.
+   JS switches which screen has "active" class. */
+
+.screen {
+  display: none; /* HIDE all screens by default */
+}
+
+.screen.active {
+  display: block; /* SHOW only the screen that also has "active" class */
+}
+
+
+/* ════════════════════════════════════════════
+   SCREEN 1 STYLES — Start Screen
+   ════════════════════════════════════════════ */
+
+/* Big gradient title "Quiz Time 🧠" */
+.start-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  /* Gradient text trick: */
+  background: linear-gradient(90deg, #e96cff, #5c9eff); /* purple to blue */
+  -webkit-background-clip: text;   /* clip background to text shape */
+  -webkit-text-fill-color: transparent; /* make text fill transparent so bg shows */
+  margin-bottom: 10px;
+}
+
+/* Subtitle below the title */
+.start-subtitle {
+  text-align: center;
+  color: #aaa;          /* grey color */
+  margin-bottom: 32px;
+  font-size: 0.95rem;
+}
+
+/* Row that holds the 3 info badges */
+.info-row {
+  display: flex;           /* side by side */
+  justify-content: center; /* centered */
+  gap: 24px;               /* space between badges */
+  margin-bottom: 36px;
+}
+
+/* Each info badge box */
+.info-badge {
+  background: rgba(255,255,255,0.08); /* slight white tint */
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+/* The big number inside each badge */
+.info-badge span {
+  display: block;       /* goes on its own line */
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+
+/* ════════════════════════════════════════════
+   SCREEN 2 STYLES — Question Screen
+   ════════════════════════════════════════════ */
+
+/* Grey background track of the progress bar */
+.progress-bar-wrap {
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px; /* fully rounded = pill shape */
+  height: 6px;
+  margin-bottom: 10px;
+  overflow: hidden;    /* hides inner bar going outside rounded corners */
+}
+
+/* The coloured fill bar inside — width is set by JS */
+.progress-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #e96cff, #5c9eff); /* purple to blue */
+  transition: width 0.4s ease; /* smooth animation when width changes */
+  width: 0%;           /* starts at 0, JS updates it */
+}
+
+/* "Question 3 of 10" text */
+.progress-label {
+  font-size: 0.8rem;
+  color: #888;
+  margin-bottom: 24px;
+}
+
+/* Category pill like "Science" */
+.category-tag {
+  display: inline-block;
+  background: rgba(92,158,255,0.15); /* light blue tint */
+  color: #5c9eff;
+  border: 1px solid rgba(92,158,255,0.3);
+  border-radius: 99px;   /* pill shape */
+  padding: 3px 14px;
+  font-size: 0.75rem;
+  margin-bottom: 14px;
+  text-transform: uppercase; /* ALL CAPS text */
+  letter-spacing: 0.05em;    /* slight spacing between letters */
+}
+
+/* The question text */
+.question-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.55;   /* space between lines */
+  margin-bottom: 28px;
+  min-height: 60px;    /* reserves space even before JS loads question */
+}
+
+/* Score "Score: 3" at top right */
+.score-chip {
+  font-size: 0.85rem;
+  color: #aaa;
+  text-align: right;
+  margin-bottom: 8px;
+}
+
+.score-chip strong {
+  color: #5c9eff; /* blue number */
+}
+
+/* Container for the 4 option buttons — stacked vertically */
+.options-grid {
+  display: grid;
+  gap: 12px;           /* space between buttons */
+  margin-bottom: 28px;
+}
+
+/* Each answer option button — default state */
+.option-btn {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+  cursor: pointer;       /* shows hand cursor on hover */
+  text-align: left;      /* text aligns left inside button */
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  /* transition = smooth change when these properties update */
+}
+
+/* Option button — when user hovers (and it's not disabled) */
+.option-btn:hover:not(:disabled) {
+  background: rgba(255,255,255,0.12); /* slightly brighter */
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-1px); /* lifts up 1px — subtle effect */
+}
+
+/* Option button — when JS adds class "correct" (right answer) */
+.option-btn.correct {
+  background: rgba(34,197,94,0.18); /* green tint */
+  border-color: #22c55e;            /* green border */
+  color: #86efac;                   /* light green text */
+}
+
+/* Option button — when JS adds class "wrong" (wrong answer picked) */
+.option-btn.wrong {
+  background: rgba(239,68,68,0.18); /* red tint */
+  border-color: #ef4444;            /* red border */
+  color: #fca5a5;                   /* light red text */
+}
+
+/* Disabled state — after answering, all buttons are disabled */
+.option-btn:disabled {
+  cursor: default; /* removes hand cursor — not clickable */
+}
+
+/* Next button — hidden until answer is selected */
+.next-btn {
+  display: none; /* hidden by default, JS changes to "block" */
+  margin-top: 4px;
+}
+
+
+/* ════════════════════════════════════════════
+   SCREEN 3 STYLES — Result Screen
+   ════════════════════════════════════════════ */
+
+/* Big emoji like 🎉 or 🏆 */
+.result-emoji {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* "Excellent!" heading */
+.result-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* Subtitle under title */
+.result-subtitle {
+  text-align: center;
+  color: #aaa;
+  margin-bottom: 28px;
+}
+
+/* Big "8/10" score display */
+.score-display {
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #e96cff, #5c9eff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+}
+
+/* "80% correct" text */
+.score-out-of {
+  text-align: center;
+  color: #888;
+  margin-bottom: 32px;
+}
+
+/* Row holding the 3 stat boxes */
+.stat-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* Each individual stat box */
+.stat-box {
+  flex: 1;  /* each box takes equal width */
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+
+/* The number inside stat box */
+.stat-box .stat-val {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* The label inside stat box */
+.stat-box .stat-lbl {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+.correct-val { color: #22c55e; } /* green for correct count */
+.wrong-val   { color: #ef4444; } /* red for wrong count */
+
+
+/* ════════════════════════════════════════════
+   SHARED BUTTON STYLES
+   Used across all 3 screens
+   ════════════════════════════════════════════ */
+
+/* Base button — all buttons share this */
+.btn {
+  width: 100%;        /* full width of card */
+  padding: 14px;
+  border: none;       /* remove default browser border */
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+/* Hover effect for all buttons */
+.btn:hover {
+  opacity: 0.88;              /* slightly fade */
+  transform: translateY(-1px); /* lift up */
+}
+
+/* Primary button — purple to blue gradient */
+.btn-primary {
+  background: linear-gradient(90deg, #e96cff, #5c9eff);
+  color: #fff;
+}
+
+/* Secondary button — used for "Back to Home" */
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: #f0f0f0;
+  margin-top: 10px; /* space above it */
+}

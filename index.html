@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- DOCTYPE tells the browser: "this is an HTML5 document" -->
+
+<html lang="en">
+<!-- <html> is the root element. lang="en" tells browser the language is English -->
+
+<head>
+  <!-- <head> contains settings and links — nothing visible here -->
+
+  <meta charset="UTF-8" />
+  <!-- charset=UTF-8 supports all characters including symbols, emojis -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- This makes the app look good on mobile screens too -->
+
+  <title>Quiz App</title>
+  <!-- This text appears on the browser tab -->
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- Link our CSS file — this applies all the styles -->
+
+</head>
+
+<body>
+<!-- <body> is everything visible on the screen -->
+
+  <!-- ============================================
+       MAIN CARD — wraps all 3 screens inside it
+       ============================================ -->
+  <div class="card">
+
+
+    <!-- ============================================
+         SCREEN 1 — START SCREEN
+         This is shown first when page loads
+         class="screen active" → active means visible
+         id="start-screen" → JS uses this id to find it
+         ============================================ -->
+    <div class="screen active" id="start-screen">
+
+      <!-- App title with emoji -->
+      <div class="start-title">Quiz Time 🧠</div>
+
+      <!-- Subtitle below title -->
+      <p class="start-subtitle">Test your general knowledge</p>
+
+      <!-- Info badges row: shows 3 quick facts about the quiz -->
+      <div class="info-row">
+
+        <div class="info-badge">
+          <span>10</span>  <!-- big number -->
+          Questions        <!-- label below it -->
+        </div>
+
+        <div class="info-badge">
+          <span>4</span>
+          Options each
+        </div>
+
+        <div class="info-badge">
+          <span>∞</span>   <!-- infinity symbol -->
+          Attempts
+        </div>
+
+      </div>
+
+      <!-- Start button — onclick calls startQuiz() function from script.js -->
+      <button class="btn btn-primary" onclick="startQuiz()">
+        Start Quiz
+      </button>
+
+    </div>
+    <!-- END of Screen 1 -->
+
+
+    <!-- ============================================
+         SCREEN 2 — QUESTION SCREEN
+         class="screen" → NO active, so hidden by default
+         JS will add "active" class when quiz starts
+         ============================================ -->
+    <div class="screen" id="question-screen">
+
+      <!-- Live score shown at top right — JS updates this number -->
+      <div class="score-chip">
+        Score: <strong id="live-score">0</strong>
+        <!-- id="live-score" → JS finds this and updates the number -->
+      </div>
+
+      <!-- Progress bar container (the grey background bar) -->
+      <div class="progress-bar-wrap">
+        <!-- Inner bar — JS changes its width % to show progress -->
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <!-- Text like "Question 3 of 10" — JS updates this -->
+      <p class="progress-label" id="progress-label">Question 1 of 10</p>
+
+      <!-- Category tag like "Science" or "History" — JS updates this -->
+      <div class="category-tag" id="category-tag">General</div>
+
+      <!-- The actual question text — JS puts the question here -->
+      <p class="question-text" id="question-text">Loading...</p>
+
+      <!-- Options container — JS creates 4 buttons here dynamically -->
+      <!-- We leave this empty in HTML — JS fills it using createElement -->
+      <div class="options-grid" id="options-grid"></div>
+
+      <!-- Next/Finish button — hidden until user answers -->
+      <!-- JS shows it after an option is selected -->
+      <button class="btn btn-primary next-btn" id="next-btn" onclick="nextQuestion()">
+        Next Question →
+      </button>
+
+    </div>
+    <!-- END of Screen 2 -->
+
+
+    <!-- ============================================
+         SCREEN 3 — RESULT SCREEN
+         Also hidden by default (no "active" class)
+         Shown after all questions are answered
+         ============================================ -->
+    <div class="screen" id="result-screen">
+
+      <!-- Emoji changes based on score — JS updates this -->
+      <div class="result-emoji" id="result-emoji">🎉</div>
+
+      <!-- Title like "Excellent!" or "Better luck!" — JS updates -->
+      <div class="result-title" id="result-title">Well done!</div>
+
+      <!-- Subtitle message — JS updates -->
+      <p class="result-subtitle" id="result-subtitle">Here's how you did:</p>
+
+      <!-- Big score like "8/10" — JS puts this in -->
+      <div class="score-display" id="score-display">0/10</div>
+
+      <!-- Percentage like "80% correct" — JS puts this in -->
+      <p class="score-out-of" id="score-pct">0% correct</p>
+
+      <!-- 3 stat boxes: correct, wrong, percentage -->
+      <div class="stat-row">
+
+        <div class="stat-box">
+          <div class="stat-val correct-val" id="correct-count">0</div>
+          <!-- id="correct-count" → JS updates the number -->
+          <div class="stat-lbl">Correct</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-val wrong-val" id="wrong-count">0</div>
+          <div class="stat-lbl">Wrong</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-val" id="pct-count">0%</div>
+          <div class="stat-lbl">Score</div>
+        </div>
+
+      </div>
+
+      <!-- Play Again button — calls restartQuiz() in JS -->
+      <button class="btn btn-primary" onclick="restartQuiz()">
+        Play Again
+      </button>
+
+      <!-- Back to Home button — calls showStart() in JS -->
+      <button class="btn btn-secondary" onclick="showStart()">
+        Back to Home
+      </button>
+
+    </div>
+    <!-- END of Screen 3 -->
+
+
+  </div>
+  <!-- END of main card -->
+
+
+  <!-- Link JS file at the BOTTOM of body -->
+  <!-- Why bottom? So all HTML loads first, then JS runs -->
+  <script src="script.js"></script>
+
+</body>
+</html>
